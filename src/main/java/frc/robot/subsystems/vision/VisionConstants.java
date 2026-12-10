@@ -20,21 +20,21 @@ public class VisionConstants {
   // This gets overridden in Vision.java
 
   // Camera names, must match names configured on coprocessor
-  public static String camera0Name = "frontleft";
-  public static String camera1Name = "frontright";
-  public static String camera2Name = "backleft";
-  public static String camera3Name = "backright";
+  public static String camera0Name = "left";
+  public static String camera1Name = "right";
+  //   public static String camera2Name = "backleft";
+  //   public static String camera3Name = "backright";
 
   // Robot to camera transforms
   // (Not used by Limelight, configure in web UI instead)
   public static Transform3d robotToCamera0 = // Front left Camera
       new Transform3d(
-          new Translation3d(0.2794, 0.2286, 0.282575),
-          new Rotation3d(0, Math.toRadians(-30), Math.toRadians(-15))); // Back 30, in 35
+          new Translation3d(0.1294, 0.0385, 0.4881),
+          new Rotation3d(Math.toRadians(-8.29), Math.toRadians(-10.00), Math.toRadians(40.00)));
   public static Transform3d robotToCamera1 = // Front right camera
       new Transform3d(
-          new Translation3d(0.276225, -0.2286, 0.282575),
-          new Rotation3d(0, Math.toRadians(-30), Math.toRadians(15))); // Back -30, in 1,
+          new Translation3d(0.1294, -0.0331, 0.4881),
+          new Rotation3d(Math.toRadians(8.29), Math.toRadians(-10.00), Math.toRadians(-40.00)));
   public static Transform3d robotToCamera2 = // Back left camera
       new Transform3d(
           new Translation3d(0, 0.2413, 0.50165),
@@ -57,9 +57,9 @@ public class VisionConstants {
   public static double[] cameraStdDevFactors =
       new double[] {
         10, // Camera 0
-        10, // Camera 1
-        15, // Camera 2
-        27 // Camera 3
+        10 // , // Camera 1
+        // 15, // Camera 2
+        // 27 // Camera 3
       };
 
   // Multipliers to apply for MegaTag 2 observations

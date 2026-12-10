@@ -81,9 +81,9 @@ public class RobotContainer {
             new Vision(
                 drive::addVisionMeasurement,
                 new VisionIOPhotonVision(camera0Name, robotToCamera0),
-                new VisionIOPhotonVision(camera1Name, robotToCamera1),
-                new VisionIOPhotonVision(camera2Name, robotToCamera2),
-                new VisionIOPhotonVision(camera3Name, robotToCamera3));
+                new VisionIOPhotonVision(camera1Name, robotToCamera1) // ,
+                /*  new VisionIOPhotonVision(camera2Name, robotToCamera2),
+                new VisionIOPhotonVision(camera3Name, robotToCamera3)*/ );
         pigeon = new Pigeon2(Constants.Sensors.pigeonId, Constants.canbus);
         candle = new CANdle(Constants.Sensors.candleId, Constants.canbus);
         // vision = new Vision(Constants.Vision.cameraNames, pigeon, drive);
@@ -102,9 +102,9 @@ public class RobotContainer {
             new Vision(
                 drive::addVisionMeasurement,
                 new VisionIOPhotonVisionSim(camera0Name, robotToCamera0, drive::getPose),
-                new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose),
-                new VisionIOPhotonVisionSim(camera2Name, robotToCamera2, drive::getPose),
-                new VisionIOPhotonVisionSim(camera3Name, robotToCamera3, drive::getPose));
+                new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose) // ,
+                /*  new VisionIOPhotonVisionSim(camera2Name, robotToCamera2, drive::getPose),
+                new VisionIOPhotonVisionSim(camera3Name, robotToCamera3, drive::getPose)*/ );
 
         pigeon = new Pigeon2(Constants.Sensors.pigeonId, Constants.canbus);
         candle = new CANdle(Constants.Sensors.candleId, Constants.canbus);
@@ -201,6 +201,9 @@ public class RobotContainer {
         .whileTrue(new ShootAlign(drive, () -> -driver.getLeftY(), () -> -driver.getLeftX()));
     driver.rightBumper().whileTrue(new ClimbAlign(drive));
     driver.leftTrigger(0.2).whileTrue(new PassAlign(drive));
+    driver.x().whileTrue(DriveCommands.joystickDrive(drive, () -> 0.23, () -> 0, () -> 0));
+    driver.a().whileTrue(DriveCommands.joystickDrive(drive, () -> 0, () -> 0, () -> 0.22));
+
     // SmartDashboard.putNumber("yPID_P", 0.6);
     // SmartDashboard.putNumber("yPID_I", 0.03);
     // SmartDashboard.putNumber("yPID_D", 0.1);
